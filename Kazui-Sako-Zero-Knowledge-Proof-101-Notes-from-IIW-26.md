@@ -18,7 +18,7 @@ p has to be prime
 
 f(x) = g ^ x mod p
 
-Easy to know x and compute g ^ x mod p
+Easy to know x and compute g ^ x mod p but difficult to do in reverse.
 
 =====================
 
@@ -28,13 +28,13 @@ register password(x)
 
 It is not smart to store password(x) in plaintext, so we register password as f(x)
 
-From there it is easy to compute that x = f(x)
+From there it is easy to compute that x = f(x).
 
 =====================
 
 ### Zero knowledge proof (ZKP)
 
-Alice wants to prove Bob that she knows x without giving any information about x.
+Alice wants to prove Bob that she knows x without giving any information about x. Bob already knows f(x).
 
 So again:
 
@@ -42,25 +42,51 @@ Known(public): g, p:prime
 g is a constant
 p has to be prime
 
-random number 'r'
+random number 'r'.
 
-Alice sends Bob 'u = g^r mod p'
+Commit:
+
+Alice sends Bob `u = g^r mod p`
 
 Bob receives u
+
+Challenge:
 
 Bob returns a challenge(e). Either 0 or 1 
 
 e = 0 || 1
 
+Response:
+
 If Alice receives 0, Alice returns v = r 
+
 Else if Alice receives 1 Alice returns v = r + x
 
-e = 0 -> v = r 
+```
+e = 0 -> v = r
+ 
 e = 1 -> v = r + x
+```
 
-if Bob sent e = 0: g^v mod p = u
-if Bob sent e = 1: g^v mod p = u*f(x)
+Check that Alice knows x:
+```
+if Bob sent e = 0 before: 
 
+if u = g^v mod p:
+
+pass
+
+else fail
+```
+```
+if Bob sent e = 1 before: 
+
+and if u*f(x) = g^v mod p
+
+pass
+
+else fail
+```
 =====================
 
 Bad actor can cheat with:
@@ -110,7 +136,7 @@ v = r when e = 0
 
 v = r + x when e = 1
 
-Otherwise, the bad actor (Chris) will most likely send "garbage" as they won't know e.
+Otherwise, the bad actor (Chris) will most likely send "garbage" as they won't know r. 
 
 ====================
 
@@ -143,3 +169,5 @@ Both Alice and Bob run H(u) individually and do not pass it.
 Paper recommendation given by Alan Karp:
 
 [Comparing information without leaking it](https://www.stat.berkeley.edu/~aldous/157/Papers/fagin.pdf)
+
+======================
