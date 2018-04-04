@@ -3,7 +3,7 @@
 Given by Kazui Sako
 ----------
 
-Simple one way function explanation:
+### Simple one way function:
 
 x -> f(x)
 
@@ -32,10 +32,9 @@ From there it is easy to compute that x = f(x)
 
 =====================
 
-Zero knowledge proof (ZKP)
--------
+### Zero knowledge proof (ZKP)
 
-I want to prove I know x without giving any information about x.
+Alice wants to prove Bob that she knows x without giving any information about x.
 
 So again:
 
@@ -45,36 +44,30 @@ p has to be prime
 
 random number 'r'
 
-Send Bob 'u = g^r mod p'
+Alice sends Bob 'u = g^r mod p'
 
 Bob receives u
 
-Bob returns a challenge. Either 0 or 1 
+Bob returns a challenge(e). Either 0 or 1 
 
 e = 0 || 1
 
-If Alice receives 0, v = r 
-Else if Alice receives 1 Alice returns r + x
+If Alice receives 0, Alice returns v = r 
+Else if Alice receives 1 Alice returns v = r + x
 
 e = 0 -> v = r 
 e = 1 -> v = r + x
 
-Bob says if e = 0 -> g^v = u (mod p?)
-if Bob sends e = 1 -> g^v = u*f(X) (mod p?)
-
-
-(I think this is more accurate)
-
-Bob says if e = 0 -> g^v mod p = u
-Bob says if e = 1 -> g^v mod p = u*f(x)
+if Bob sent e = 0: g^v mod p = u
+if Bob sent e = 1: g^v mod p = u*f(x)
 
 =====================
 
-Cheat with:
+Bad actor can cheat with:
 
 u = g ^ r mod p / f(x)
 
-Multi-rounds of this where 'r' is different every time.
+To get around this, multiple rounds of this(t), where 'r' is different for every t.
 
 ```
 g = number
@@ -84,6 +77,7 @@ p = prime
 t = number of rounds/iterations
 
 for t:
+
     r = random number
 
     Send Bob 'u = g^r mod p'
@@ -116,13 +110,13 @@ v = r when e = 0
 
 v = r + x when e = 1
 
-Otherwise, the bad actor (Chris) will most likely send "garbage"
+Otherwise, the bad actor (Chris) will most likely send "garbage" as they won't know e.
 
 ====================
 
 More secure method of ZKP:
 
-if e < 2 ^ 160
+if e < 2^160
 
 Alice:
 
@@ -148,4 +142,4 @@ Both Alice and Bob run H(u) individually and do not pass it.
 
 Paper recommendation given by Alan Karp:
 
-Comparing information without sharing
+[Comparing information without leaking it](https://www.stat.berkeley.edu/~aldous/157/Papers/fagin.pdf)
